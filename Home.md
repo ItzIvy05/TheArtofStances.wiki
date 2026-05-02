@@ -1,6 +1,6 @@
 # The Art of Stances Wiki
 
-**The Art of Stances** is a Skyrim Custom Skill and Stance Gameplay Mod Built with **Custom Skills Framework** and **SKSE**.
+**The Art of Stances** is a Skyrim Custom Skill and Stance Gameplay Mod Built with **[Custom Skills Framework](https://www.nexusmods.com/skyrimspecialedition/mods/41780)** and **SKSE**.
 
 The mod adds a dedicated Stances skill tree, native SKSE-powered stance behavior, and lightweight XP progression through valid player kills.
 
