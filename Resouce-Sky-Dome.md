@@ -1,38 +1,116 @@
 # Sky Dome Mesh Creation Guide
 
-This page explains how the Custom Skills Framework mesh for The Art of Stances was made, and how the same method can be reused for any number of skill nodes.
+This guide explains how to create a Sky Dome mesh for use with [Custom Skills Framework](https://www.nexusmods.com/skyrimspecialedition/mods/41780).
 
-This is not a fixed coordinate list. The important part is the method and formula.
+I went through hell figuring this out, so hopefully this makes the process easier for anyone making their own custom skill tree.
 
 ## Goal
 
-Custom Skills Framework skill trees use a mesh layout to place skill nodes visually in the skill menu.
+The goal is to define where each perk node appears and how the skill tree is arranged.
 
-The goal is to define where each perk node appears and how the tree is arranged.
-
-For a Stances-style tree, the layout should be:
-
-- Cleanly spaced.
-- Easy to read in-game.
-- Symmetrical where possible.
-- Not too cramped.
-- Built so every node lines up with the intended skill progression.
-
-## Tools Used
+## Tools Needed
 
 Recommended tools:
 
-- Blender
 - NifSkope
-- Creation Kit or xEdit
-- Custom Skills Framework
-- A working reference CSF skill mesh
+- Blender (optional, but recommended)
 
-Useful extras:
+## Method One: Blender
 
-- Screenshots for comparing in-game results.
-- Notes or spreadsheet for tracking node count and angles.
-- Backups before every major edit.
+Use Blender to calculate the distance, spacing, and angle between perk nodes.
+
+First we gonna use a custom Python script i wrote for blender
+
+- 1. Load the mesh into Blender
+- 2. Then go into Script tab click on new
+- 3. Paste the Script Below
+
+```code
+import bpy
+import math
+import re
+
+PREFIX = "Point"
+COUNT = 19
+
+# Flip this if the order goes the wrong way
+DIRECTION = -1
+
+KEEP_POINT00_LOCKED = True
+KEEP_Z = True
+
+
+def point_index(name):
+    m = re.match(r"^Point(\d+)", name)
+    if not m:
+        return None
+    return int(m.group(1))
+
+
+# Find Point00 to Point18
+found = {}
+
+for obj in bpy.data.objects:
+    idx = point_index(obj.name)
+    if idx is None:
+        continue
+
+    if 0 <= idx < COUNT:
+        exact = f"{PREFIX}{idx:02d}"
+        if idx not in found or obj.name == exact:
+            found[idx] = obj
+
+missing = [i for i in range(COUNT) if i not in found]
+if missing:
+    raise Exception("Missing: " + ", ".join(f"{PREFIX}{i:02d}" for i in missing))
+
+points = [found[i] for i in range(COUNT)]
+
+p0 = points[0]
+
+# Use LOCAL location, same style as NIF node values
+x0 = p0.location.x
+y0 = p0.location.y
+z0 = p0.location.z
+
+radius = math.sqrt(x0 * x0 + y0 * y0)
+
+if radius == 0:
+    raise Exception("Point00 is at X/Y 0. Move Point00 outward first.")
+
+start_angle = math.atan2(y0, x0)
+step = (math.tau / COUNT) * DIRECTION
+
+for i, obj in enumerate(points):
+    old_z = obj.location.z
+
+    angle = start_angle + step * i
+
+    new_x = math.cos(angle) * radius
+    new_y = math.sin(angle) * radius
+
+    if KEEP_POINT00_LOCKED and i == 0:
+        new_x = x0
+        new_y = y0
+
+    obj.location.x = new_x
+    obj.location.y = new_y
+
+    if KEEP_Z:
+        obj.location.z = old_z
+    else:
+        obj.location.z = z0
+
+    print(
+        f"{obj.name}: "
+        f"X {obj.location.x:.6f} "
+        f"Y {obj.location.y:.6f} "
+        f"Z {obj.location.z:.6f}"
+    )
+
+bpy.context.view_layer.update()
+```
+
 
 ## Basic Workflow
 
