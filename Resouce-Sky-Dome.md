@@ -17,15 +17,19 @@ Recommended tools:
 
 ## Method One: Blender
 
-Use Blender to calculate the distance, spacing, and angle between perk nodes.
+This method uses Blender to calculate the distance, spacing, and angle between perk nodes.
 
-First we gonna use a custom Python script i wrote for blender
+First, we are going to use a custom Python script I wrote for Blender.
 
-- Load the mesh into Blender
-- Then go into Script tab click on new
-- Paste the Script Below
-- Click Run As show in Screenshot.
-```code
+### Steps
+
+1. Load the mesh into Blender.
+2. Go to the **Scripting** tab.
+3. Click **New**.
+4. Paste the script below.
+5. Click **Run Script**.
+
+```python
 import bpy
 import math
 import re
@@ -111,6 +115,11 @@ for i, obj in enumerate(points):
 bpy.context.view_layer.update()
 ```
 
+This script will calculate proper coordinates for each `Point` node.
+
+After running the script, select each point in Blender and copy its location values from **Object Properties**. Then paste those values into the matching node's **Translation** section in NifSkope.
+
+If your layout also needs rotation changes, adjust the **Rotation** values in NifSkope separately. The script is mainly for fixing node position and spacing.
 
 ## Basic Workflow
 
