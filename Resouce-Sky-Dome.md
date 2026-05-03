@@ -8,12 +8,33 @@ I went through hell figuring this out, so hopefully this makes the process easie
 
 The goal is to define where each perk node appears and how the skill tree is arranged.
 
+## Node/Points Count Matters
+Confirm the total node count before spacing anything.
+
+The angle step is:
+
+```text
+360 / total number of nodes
+```
+
+For example, if the tree has 19 total nodes:
+```text
+360 / 19 = 18.9473684211 degrees
+```
+
+Using the wrong number throws the entire circle off.
+```text
+19 nodes means use 360 / 19
+18 nodes means use 360 / 18
+30 nodes means use 360 / 30
+```
+
 ## Tools Needed
 
 Recommended tools:
 
 - NifSkope
-- Blender (optional, but recommended)
+- Blender
 
 ## Method One: Blender
 
@@ -121,66 +142,8 @@ After running the script, select each point in Blender and copy its location val
 
 If your layout also needs rotation changes, adjust the **Rotation** values in NifSkope separately. The script is mainly for fixing node position and spacing.
 
-## Basic Workflow
 
-```text
-Start with a working CSF mesh/reference
-        ↓
-Duplicate or edit the node layout
-        ↓
-Place nodes in Blender or NifSkope
-        ↓
-Check spacing and rotation
-        ↓
-Save/export the mesh
-        ↓
-Connect it to the custom skill tree
-        ↓
-Test in-game
-        ↓
-Adjust until the layout looks correct
-```
-
-Do not wait until the end to test everything. Test often.
-
-## Plan the Tree First
-
-Before editing the mesh, decide:
-
-- How many total skill nodes the tree needs.
-- Which node is the starting node.
-- Which nodes are branches.
-- Which nodes are capstones or mastery perks.
-- Whether the layout should be a circle, oval, semi-circle, or branching shape.
-
-For The Art of Stances, a circular or semi-circular layout works well because it gives the tree a combat-school / stance-disciplines look.
-
-## Node Count Matters
-
-Always confirm the total node count before spacing anything.
-
-The angle step is:
-
-```text
-360 / total number of nodes
-```
-
-For example, if the tree has 19 total nodes:
-
-```text
-360 / 19 = 18.9473684211 degrees
-```
-
-Using the wrong number throws the entire circle off.
-
-```text
-19 nodes means use 360 / 19
-18 nodes means use 360 / 18
-30 nodes means use 360 / 30
-```
-
-Do not use `360 / 18` for a 19-node tree.
-
+### Now for nerds 
 ## Formula for Any Number of Skill Nodes
 
 Use this formula so the method works for any number of skills in one mesh.
@@ -193,7 +156,6 @@ Angle = StartAngle + (Index * AngleStep)
 ```
 
 Then place each node with:
-
 ```text
 X = CenterX + RadiusX * cos(Angle)
 Y = CenterY + RadiusY * sin(Angle)
@@ -201,18 +163,9 @@ Z = chosen Z value or original Z value
 ```
 
 For a perfect circle:
-
 ```text
 RadiusX = RadiusY
 ```
-
-For a wider oval tree:
-
-```text
-RadiusX > RadiusY
-```
-
-This is useful because the CSF menu space is usually wider than it is tall.
 
 ## Formula Variables
 
@@ -244,8 +197,6 @@ Node 0  = StartAngle + (0  * 18.9473684211)
 Node 1  = StartAngle + (1  * 18.9473684211)
 Node 2  = StartAngle + (2  * 18.9473684211)
 Node 3  = StartAngle + (3  * 18.9473684211)
-...
-Node 18 = StartAngle + (18 * 18.9473684211)
 ```
 
 For a different tree size, only change `N`.
@@ -266,107 +217,3 @@ For a different tree size, only change `N`.
 | 2 |  | `StartAngle + (2 * 360/N)` | `CenterX + RadiusX * cos(Angle)` | `CenterY + RadiusY * sin(Angle)` |  |  |
 | ... |  | `StartAngle + (Index * 360/N)` | `CenterX + RadiusX * cos(Angle)` | `CenterY + RadiusY * sin(Angle)` |  |  |
 | N-1 | Final node | `StartAngle + ((N-1) * 360/N)` | `CenterX + RadiusX * cos(Angle)` | `CenterY + RadiusY * sin(Angle)` |  |  |
-
-## Blender Notes
-
-Blender is useful when many nodes need to be moved into a clean pattern.
-
-General approach:
-
-1. Select the node objects.
-2. Pick a center point.
-3. Decide whether one node should stay fixed.
-4. Calculate the radius from the fixed node to the center.
-5. Place the rest of the nodes evenly using the formula.
-6. Keep each node's local orientation readable.
-
-Important:
-
-- Do not randomly reset rotations if the node orientation already works.
-- Do not move nodes too far from the intended hand-placed design unless rebuilding the whole tree.
-- Preserve Z unless depth needs to change.
-
-## NifSkope Notes
-
-NifSkope is useful for manual fixes and final checking.
-
-Check:
-
-- Translation values.
-- Rotation values.
-- Node visibility.
-- Node scale.
-- Parent/child relationships.
-- Whether any node is too faint or hidden.
-
-If a node looks faint or invisible in-game, check:
-
-- Scale.
-- Material.
-- Alpha.
-- Z position.
-- Whether it is behind another mesh part.
-- Whether the mesh branch is enabled and visible.
-
-## Keeping One Node Fixed
-
-Sometimes the first node should stay exactly where it is and the rest of the tree should be adjusted around it.
-
-In that case:
-
-1. Treat the first node as the anchor.
-2. Use its current position as the reference point.
-3. Calculate the center and radius from that anchor.
-4. Place the remaining nodes using equal angle spacing.
-
-This avoids destroying a layout that already mostly works.
-
-## Rotation Notes
-
-Position and rotation are separate problems.
-
-A node can be correctly placed but still look wrong if its rotation is off.
-
-When adjusting rotation:
-
-- Keep the front of the node facing the menu camera.
-- Avoid random flipping.
-- Test in-game after major rotation edits.
-- Save backups before mass rotation edits.
-
-## Backup Rule
-
-Before doing any large edit, make a backup.
-
-Suggested backup names:
-
-```text
-stances_skilltree_before_circle_edit.nif
-stances_skilltree_after_circle_edit.nif
-stances_skilltree_ingame_test_01.nif
-stances_skilltree_final.nif
-```
-
-## In-Game Testing Checklist
-
-Check:
-
-- The skill tree opens correctly.
-- Every node is visible.
-- The starting node is clear.
-- Branches are readable.
-- Nodes are evenly spaced.
-- No node is hidden behind another node.
-- No node is too faint.
-- Perk selection works.
-- The mastery/capstone perk is visually obvious.
-
-Take screenshots after each test so changes can be compared.
-
-## Final Rule
-
-```text
-Small edit → save backup → test in-game → screenshot → adjust
-```
-
-The important lesson is not one exact coordinate set. The important lesson is knowing the formula so the mesh can support as many skill nodes as needed.
