@@ -208,7 +208,7 @@ For a different tree size, only change `N`.
 30 nodes = 360 / 30 = 12 degrees each
 ```
 
-## Generic Node Tracking Table
+## Points/Node Tracking Table
 
 | Node | Purpose | Formula Angle | X Formula | Y Formula | Z | Notes |
 |---|---|---|---|---|---|---|
