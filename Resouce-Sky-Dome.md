@@ -21,10 +21,10 @@ Use Blender to calculate the distance, spacing, and angle between perk nodes.
 
 First we gonna use a custom Python script i wrote for blender
 
-- 1. Load the mesh into Blender
-- 2. Then go into Script tab click on new
-- 3. Paste the Script Below
-
+- Load the mesh into Blender
+- Then go into Script tab click on new
+- Paste the Script Below
+- Click Run As show in Screenshot.
 ```code
 import bpy
 import math
