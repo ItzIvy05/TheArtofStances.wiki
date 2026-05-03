@@ -143,8 +143,8 @@ After running the script, select each point in Blender and copy its location val
 If your layout also needs rotation changes, adjust the **Rotation** values in NifSkope separately. The script is mainly for fixing node position and spacing.
 
 
-### Now for nerds 
-## Formula for Any Number of Skill Nodes
+## For Maths Nerds 
+Formula for Any Number of Skill Nodes
 
 Use this formula so the method works for any number of skills in one mesh.
 
